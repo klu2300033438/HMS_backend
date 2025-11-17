@@ -1,0 +1,16 @@
+version: "3.9"
+
+services:
+  hms-backend:
+    build: .
+    container_name: hms-backend
+    ports:
+      - "8081:8081"
+    environment:
+      JAVA_OPTS: "-Xms256m -Xmx512m"
+    networks:
+      - hms-network
+
+networks:
+  hms-network:
+    driver: bridge
